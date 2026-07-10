@@ -166,7 +166,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Captions - Styled with semi-transparent glass panel at the bottom */}
-            <div className="relative z-20 p-6 glass-card border-none rounded-t-2xl">
+            <div className="relative z-20 p-6 glass-card border-x-0 border-b-0 border-t border-border-subtle rounded-t-2xl">
               <div className="font-mono text-[10px] text-accent-300 font-semibold tracking-wider uppercase mb-1">
                 ENGINEERING WORKSPACE
               </div>

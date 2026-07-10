@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Button from "../ui/Button";
@@ -9,15 +9,38 @@ import Button from "../ui/Button";
 export const Navigation: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
 
+    // Load initial theme on mount
+    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
+    if (savedTheme === "light") {
+      setTheme("light");
+      document.documentElement.classList.add("light");
+    } else {
+      setTheme("dark");
+      document.documentElement.classList.remove("light");
+    }
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const toggleTheme = () => {
+    if (theme === "dark") {
+      setTheme("light");
+      document.documentElement.classList.add("light");
+      localStorage.setItem("theme", "light");
+    } else {
+      setTheme("dark");
+      document.documentElement.classList.remove("light");
+      localStorage.setItem("theme", "dark");
+    }
+  };
 
   const navLinks = [
     { label: "Home", href: "#home" },
@@ -59,6 +82,14 @@ export const Navigation: React.FC = () => {
 
         {/* CTA Column */}
         <div className="hidden lg:flex items-center gap-4">
+          <button
+            onClick={toggleTheme}
+            className="p-2.5 rounded-full border border-border-default text-text-secondary hover:text-accent-500 hover:border-accent-500 transition-all duration-300 active:scale-95 cursor-pointer bg-bg-elevated/20"
+            aria-label="Toggle dark/light theme"
+          >
+            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+          
           <Button href="#contact" variant="primary" className="py-2.5 px-6 text-sm" isMagnetic>
             Let's Talk
           </Button>
@@ -104,8 +135,28 @@ export const Navigation: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: navLinks.length * 0.05 + 0.1 }}
-              className="mt-auto flex flex-col gap-4 items-center"
+              className="mt-auto flex flex-col gap-4 items-center w-full"
             >
+              <button
+                onClick={() => {
+                  toggleTheme();
+                  setIsOpen(false);
+                }}
+                className="flex items-center gap-2 py-3 px-6 rounded-full border border-border-default text-text-secondary hover:text-accent-500 w-full max-w-xs justify-center cursor-pointer bg-bg-elevated/20 text-sm font-medium"
+              >
+                {theme === "dark" ? (
+                  <>
+                    <Sun size={16} className="text-accent-500" />
+                    <span>Switch to Light Mode</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon size={16} className="text-accent-500" />
+                    <span>Switch to Dark Mode</span>
+                  </>
+                )}
+              </button>
+
               <Button
                 href="#contact"
                 variant="primary"
