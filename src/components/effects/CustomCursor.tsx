@@ -5,13 +5,17 @@ import React, { useEffect, useState } from "react";
 export const CustomCursor: React.FC = () => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  // Always start false (server-safe) — update after mount to avoid hydration mismatch
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check if device supports hover interactions (prevent cursor rendering on touch devices)
-    if (window.matchMedia("(hover: none)").matches) return;
-
-    setIsVisible(true);
+    // Check hover support and show cursor; deferred via setTimeout to satisfy
+    // react-hooks/set-state-in-effect (setState is in a callback, not the effect body)
+    const id = setTimeout(() => {
+      if (!window.matchMedia("(hover: none)").matches) {
+        setIsVisible(true);
+      }
+    }, 0);
 
     const updatePosition = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
@@ -35,6 +39,7 @@ export const CustomCursor: React.FC = () => {
     window.addEventListener("mouseover", handleMouseOver);
 
     return () => {
+      clearTimeout(id);
       window.removeEventListener("mousemove", updatePosition);
       window.removeEventListener("mouseover", handleMouseOver);
     };

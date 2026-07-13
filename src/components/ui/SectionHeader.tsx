@@ -36,7 +36,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       y: 0,
       transition: {
         duration: 0.6,
-        ease: [0.16, 1, 0.3, 1] as any, // ease-out
+        ease: [0.16, 1, 0.3, 1] as [number, number, number, number], // ease-out
       },
     },
   };

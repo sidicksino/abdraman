@@ -25,9 +25,8 @@ export const Experience: React.FC = () => {
       <div className="max-w-[1280px] w-full mx-auto relative z-10">
         
         <SectionHeader
-          overline="JOURNEY"
-          headline="Experience & Education"
-          subtitle="A history of software engineering assignments, system deployments, and computer science degrees."
+          overline="TIMELINE"
+          headline="My Journey"
         />
 
         {/* Timeline Container */}
@@ -81,7 +80,7 @@ export const Experience: React.FC = () => {
                     initial={{ opacity: 0, x: isEven ? 25 : -25 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as any }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
                     className={`col-span-1 pl-10 md:pl-0 md:col-span-7 ${
                       isEven ? "md:order-3 md:pl-10" : "md:order-1 md:pr-10"
                     }`}

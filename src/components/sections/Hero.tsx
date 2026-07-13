@@ -1,20 +1,20 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
-import Button from "../ui/Button";
+import { ArrowDown, Download } from "lucide-react";
 import GridBackground from "../effects/GridBackground";
 import GradientOrbs from "../effects/GradientOrbs";
 import FloatingIcons from "../effects/FloatingIcons";
 
 export const Hero: React.FC = () => {
-  const [activeUnderline, setActiveUnderline] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setActiveUnderline(true), 1200);
-    return () => clearTimeout(timer);
-  }, []);
+  const scrollToAbout = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    document
+      .getElementById("about")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -32,13 +32,9 @@ export const Hero: React.FC = () => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as any },
+      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
     },
   };
-
-  const nameLine1 = "ABDRAMAN";
-  const nameLine2 = "IBRAHIM";
-  const nameLine3 = "NASSOUR";
 
   return (
     <section
@@ -63,7 +59,7 @@ export const Hero: React.FC = () => {
             variants={itemVariants}
             className="font-mono text-xs md:text-sm font-semibold uppercase tracking-[0.25em] text-accent-500 mb-4"
           >
-            HELLO, I'M
+            HELLO, I&apos;M
           </motion.span>
 
           {/* Name Display */}
@@ -98,12 +94,21 @@ export const Hero: React.FC = () => {
 
           {/* CTAs */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-8">
-            <Button href="#work" variant="primary" isMagnetic>
-              View My Work
-            </Button>
-            <Button href="#" variant="secondary">
-              Download Resume
-            </Button>
+            <a
+              href="#about"
+              onClick={scrollToAbout}
+              className="inline-flex items-center justify-center font-medium transition-all duration-300 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent-500/50 focus:ring-offset-2 focus:ring-offset-void select-none active:scale-[0.98] bg-accent-500 text-white hover:bg-accent-600 shadow-md shadow-accent-500/10 hover:shadow-accent-500/25 px-8 py-3.5 text-sm md:text-base border border-accent-500"
+            >
+              More About Me
+            </a>
+            <a
+              href="/cv.pdf"
+              download
+              className="inline-flex items-center justify-center gap-2 font-medium transition-all duration-300 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent-500/50 focus:ring-offset-2 focus:ring-offset-void select-none active:scale-[0.98] bg-transparent text-text-primary border border-border-default hover:border-accent-500 hover:text-accent-300 px-8 py-3.5 text-sm md:text-base"
+            >
+              <Download size={16} />
+              <span>Download CV</span>
+            </a>
           </motion.div>
 
           {/* Social Row */}
@@ -135,6 +140,15 @@ export const Hero: React.FC = () => {
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" /></svg>
             </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              className="text-text-tertiary hover:text-accent-500 transition-colors duration-300"
+              aria-label="Instagram Profile"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+            </a>
           </motion.div>
         </motion.div>
 
@@ -142,7 +156,7 @@ export const Hero: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, scale: 0.95, x: 40 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] as any, delay: 0.5 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] as [number, number, number, number], delay: 0.5 }}
           className="lg:col-span-5 relative w-full aspect-[4/5] max-w-md mx-auto lg:max-w-none flex items-center justify-center"
         >
           {/* Frame/Outer glow background */}
@@ -158,10 +172,11 @@ export const Hero: React.FC = () => {
 
             {/* Actual portrait of Abdraman */}
             <div className="absolute inset-0 w-full h-full z-0 opacity-90 group-hover:scale-[1.03] transition-transform duration-700">
-              <img
+              <Image
                 src="/images/hero/hero.png"
                 alt="Abdraman Ibrahim Nassour"
-                className="w-full h-full object-cover object-center"
+                fill
+                className="object-cover object-center"
               />
             </div>
 

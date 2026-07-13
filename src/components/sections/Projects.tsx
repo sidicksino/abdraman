@@ -26,8 +26,7 @@ export const Projects: React.FC = () => {
         
         <SectionHeader
           overline="WORK"
-          headline="Selected Projects"
-          subtitle="A handpicked collection of client applications, scalable interfaces, and data infrastructure projects."
+          headline="My Work"
         />
 
         <div className="flex flex-col gap-24 md:gap-32 mt-16">
@@ -45,7 +44,7 @@ export const Projects: React.FC = () => {
                   initial={{ opacity: 0, x: isEven ? -30 : 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as any }}
+                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
                   className={`lg:col-span-6 flex flex-col items-start ${
                     isEven ? "lg:order-1" : "lg:order-2"
                   }`}
@@ -89,7 +88,7 @@ export const Projects: React.FC = () => {
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-100px" }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as any }}
+                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
                   className={`lg:col-span-6 flex justify-center ${
                     isEven ? "lg:order-2" : "lg:order-1"
                   }`}

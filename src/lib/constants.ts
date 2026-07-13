@@ -35,50 +35,59 @@ export const PROJECTS: Project[] = [
 
 export const EXPERIENCE: Experience[] = [
   {
-    id: "exp-current",
-    type: "work",
-    title: "Senior Software Engineer",
-    organization: "InnovateTech Solutions",
-    period: "2024 – Present",
-    description: [
-      "Leading development of cross-platform mobile applications in React Native for iOS and Android.",
-      "Architecting scalable Node.js microservices handling thousands of requests per second.",
-      "Optimizing relational (MySQL) and document-based (MongoDB) database queries to reduce API latency by 40%."
-    ],
-    technologies: ["React Native", "Node.js", "MongoDB", "MySQL", "TypeScript"]
-  },
-  {
-    id: "exp-prev",
-    type: "work",
-    title: "Software Developer",
-    organization: "NexGen Digital Systems",
-    period: "2021 – 2024",
-    description: [
-      "Developed high-performance backend systems and REST APIs with Node.js and Express.",
-      "Collaborated on designing mobile-first user interfaces for specialized corporate apps.",
-      "Implemented automated CI/CD deployment pipelines on Vercel and AWS, decreasing cycle time by 25%."
-    ],
-    technologies: ["Node.js", "Express", "MongoDB", "React Native", "JavaScript"]
-  },
-  {
     id: "edu-masters",
     type: "education",
-    title: "Master of Science in Software Engineering",
-    organization: "Global Tech University",
-    period: "2021 – 2023",
+    title: "Master's Degree in IT (General)",
+    organization: "UNILAK University, Rwanda",
+    period: "2026 – Present",
     description: [
-      "Specialized in Software Architecture, Distributed Systems, and Advanced Databases.",
-      "Thesis on performance benchmarking of real-time mobile database synchronization protocols."
-    ]
+      "Pursuing a Master's Degree in Computing and Information Science.",
+      "Successfully completed Master 1 (M1).",
+      "Currently studying Master 2 (M2)."
+    ],
+    technologies: ["Node.js", "PostgreSQL", "Git", "RESTful APIs"]
   },
   {
     id: "edu-bachelors",
     type: "education",
-    title: "Bachelor of Science in Computer Science",
-    organization: "National Institute of Technology",
-    period: "2017 – 2021",
+    title: "Bachelor's Degree in Software Engineering",
+    organization: "UNILAK University, Rwanda",
+    period: "2025",
     description: [
-      "Studied core computer science topics: Algorithms, Data Structures, OOP, and Database Systems."
+      "Earned a Bachelor's Degree in Software Engineering.",
+      "Built full-stack web and mobile applications across the front end, back end, and database layers."
+    ],
+    technologies: ["React.js", "React Native", "Node.js", "Python", "MongoDB", "MySQL"]
+  },
+  {
+    id: "edu-english-software",
+    type: "education",
+    title: "English Language & basics of computer ",
+    organization: "Certified Course",
+    period: "2021",
+    description: [
+      "Completed a course in English Language and Basics of Compter."
+    ]
+  },
+  {
+    id: "edu-secondary-2020",
+    type: "education",
+    title: "Secondary School Certificates",
+    organization: "Al Salam Arabic School & Sudanese Friendship School",
+    period: "2020",
+    description: [
+      "Obtained the Secondary School Certificate from Al Salam Arabic School, N'Djamena, Chad, with a Pass grade.",
+      "Obtained the Sudanese Secondary School Certificate from Sudanese Friendship School with a score of 68%."
+    ]
+  },
+  {
+    id: "edu-basic",
+    type: "education",
+    title: "Basic Education Certificate",
+    organization: "Tine, Chad",
+    period: "2017",
+    description: [
+      "Obtained the Basic Education Certificate with a Good grade."
     ]
   }
 ];

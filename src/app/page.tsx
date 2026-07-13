@@ -8,7 +8,6 @@ import About from "@/components/sections/About";
 import TechEcosystem from "@/components/sections/TechEcosystem";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
-import Philosophy from "@/components/sections/Philosophy";
 import Contact from "@/components/sections/Contact";
 import CustomCursor from "@/components/effects/CustomCursor";
 
@@ -27,22 +26,19 @@ export default function Home() {
         {/* Section 01: Hero landing */}
         <Hero />
 
-        {/* Section 02: About Story Timeline */}
+        {/* Section 02: About */}
         <About />
 
-        {/* Section 03: Tech Ecosystem visual layers */}
-        <TechEcosystem />
-
-        {/* Section 04: Selected Projects Showcase */}
-        <Projects />
-
-        {/* Section 05: Experience & Education Timeline */}
+        {/* Section 03: My Journey timeline */}
         <Experience />
 
-        {/* Section 06: Core Engineering Philosophy */}
-        <Philosophy />
+        {/* Section 04: Tech Ecosystem / Skills */}
+        <TechEcosystem />
 
-        {/* Section 07: Footer Contact form */}
+        {/* Section 05: My Work Showcase */}
+        <Projects />
+
+        {/* Section 06: Footer Contact form */}
         <Contact />
 
       </main>

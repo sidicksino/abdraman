@@ -9,23 +9,34 @@ import Button from "../ui/Button";
 export const Navigation: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  // Always start with 'dark' (server-safe) to prevent hydration mismatch;
+  // read actual localStorage preference on the client after mount
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
+  // Sync theme from localStorage after mount; deferred via setTimeout so setState
+  // is called inside a callback (not synchronously) — satisfies react-hooks/set-state-in-effect
+  useEffect(() => {
+    const id = setTimeout(() => {
+      const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
+      if (savedTheme) setTheme(savedTheme);
+    }, 0);
+    return () => clearTimeout(id);
+  }, []);
+
+  // Apply theme class to <html> whenever theme changes
+  useEffect(() => {
+    if (theme === "light") {
+      document.documentElement.classList.add("light");
+    } else {
+      document.documentElement.classList.remove("light");
+    }
+  }, [theme]);
+
+  // Scroll listener
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-
-    // Load initial theme on mount
-    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
-    if (savedTheme === "light") {
-      setTheme("light");
-      document.documentElement.classList.add("light");
-    } else {
-      setTheme("dark");
-      document.documentElement.classList.remove("light");
-    }
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -45,10 +56,10 @@ export const Navigation: React.FC = () => {
   const navLinks = [
     { label: "Home", href: "#home" },
     { label: "About", href: "#about" },
-    { label: "Stack", href: "#stack" },
-    { label: "Work", href: "#work" },
     { label: "Journey", href: "#journey" },
-    { label: "Philosophy", href: "#philosophy" },
+    { label: "Skills", href: "#stack" },
+    { label: "Projects", href: "#work" },
+    { label: "Contact", href: "#contact" },
   ];
 
   return (
@@ -91,7 +102,7 @@ export const Navigation: React.FC = () => {
           </button>
           
           <Button href="#contact" variant="primary" className="py-2.5 px-6 text-sm" isMagnetic>
-            Let's Talk
+            Let&apos;s Talk
           </Button>
         </div>
 
@@ -112,7 +123,7 @@ export const Navigation: React.FC = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as any }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
             className="fixed inset-0 top-[72px] md:top-[80px] bg-void/98 backdrop-blur-lg z-40 lg:hidden flex flex-col p-8 border-t border-border-subtle"
           >
             <nav className="flex flex-col gap-6 my-auto items-center">
@@ -163,7 +174,7 @@ export const Navigation: React.FC = () => {
                 onClick={() => setIsOpen(false)}
                 className="w-full max-w-xs py-3"
               >
-                Let's Talk
+                Let&apos;s Talk
               </Button>
             </motion.div>
           </motion.div>
